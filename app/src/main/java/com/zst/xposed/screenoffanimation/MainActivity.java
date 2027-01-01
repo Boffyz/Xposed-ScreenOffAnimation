@@ -3,24 +3,23 @@ package com.zst.xposed.screenoffanimation;
 import com.zst.xposed.screenoffanimation.Common.Pref;
 import com.zst.xposed.screenoffanimation.fragment.ScreenOffFragment;
 import com.zst.xposed.screenoffanimation.fragment.ScreenOnFragment;
-
+import androidx.appcompat.app.AlertDialog;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentPagerAdapter;
+import androidx.viewpager.widget.PagerTabStrip;
+import androidx.viewpager.widget.ViewPager;
 import android.content.Context;
 import android.os.Bundle;
 import android.annotation.SuppressLint;
-import android.app.Activity;
-import android.app.AlertDialog;
-import android.app.Fragment;
 import android.content.DialogInterface;
 import android.content.SharedPreferences;
 import android.graphics.Color;
-import android.support.v13.app.FragmentPagerAdapter;
-import android.support.v4.view.PagerTabStrip;
-import android.support.v4.view.ViewPager;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 
-public class MainActivity extends Activity {
+public class MainActivity extends AppCompatActivity {
 	
 	final static int MENU_RESET_SETTINGS = 0x100;
 	
@@ -39,7 +38,7 @@ public class MainActivity extends Activity {
 
 		if(isXposedRunning()) {
 			//will fail if not...
-			mPref = getSharedPreferences(Pref.PREF_MAIN, Context.MODE_WORLD_READABLE);
+			mPref = getSharedPreferences(Pref.PREF_MAIN, Context.MODE_PRIVATE);
 		}
 
 		setup();
@@ -92,7 +91,7 @@ public class MainActivity extends Activity {
 		sScreenOnFragmentInstance = new ScreenOnFragment();
 		sScreenOnFragmentInstance.provideContext(activity, isXposedRunning());
 
-		mAdapter = new FragmentPagerAdapter(getFragmentManager()) {
+		mAdapter = new FragmentPagerAdapter(getSupportFragmentManager()) {
 			@Override
 			@SuppressLint("ValidFragment")
 			public Fragment getItem(int position) {

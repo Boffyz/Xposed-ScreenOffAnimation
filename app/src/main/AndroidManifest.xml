@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    android:versionCode="8"
-    android:versionName="1.5" >
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
 
     <application
         android:allowBackup="true"
@@ -17,6 +16,9 @@
         <meta-data
             android:name="xposeddescription"
             android:value="@string/app_info" />
+
+<style name="AppTheme" parent="Theme.AppCompat.DayNight.NoActionBar">
+</style>
 
         <activity
             android:exported="true"
