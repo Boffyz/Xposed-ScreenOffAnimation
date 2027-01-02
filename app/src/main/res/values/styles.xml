@@ -50,6 +50,5 @@
     <color name="warning_color">#ffFF4A4A</color>
     <color name="white_translucent">#BBffffff</color>
 
-<style name="AppTheme" parent="Theme.AppCompat.DayNight.NoActionBar">
-</style>
+
 </resources>
