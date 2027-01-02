@@ -17,8 +17,7 @@
             android:name="xposeddescription"
             android:value="@string/app_info" />
 
-<style name="AppTheme" parent="Theme.AppCompat.DayNight.NoActionBar">
-</style>
+
 
         <activity
             android:exported="true"
